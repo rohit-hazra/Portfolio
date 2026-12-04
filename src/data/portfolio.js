@@ -1,5 +1,4 @@
 import {
-  BadgeCheck,
   BookOpen,
   BrainCircuit,
   BriefcaseBusiness,
@@ -220,22 +219,28 @@ export const education = [
 
 export const certifications = [
   {
-    title: 'Summer Internship',
-    issuer: 'Integrated Test Range (ITR) - DRDO',
-    year: '2026',
-    type: 'Internship Certificate',
+    title: 'RAG Course for Beginners',
+    issuer: 'Simplilearn SkillUp',
+    issuedOn: 'Nov 2026',
+    type: 'Course Certificate',
   },
   {
-    title: 'Web Development & Design',
-    issuer: 'Oasis Infobyte',
-    year: '2026',
+    title: 'Summer Internship',
+    issuer: 'Integrated Test Range (ITR) - DRDO',
+    issuedOn: 'Jul 2026',
     type: 'Internship Certificate',
   },
   {
     title: 'Getting Started With Artificial Intelligence',
     issuer: 'IBM',
-    year: '2026',
+    issuedOn: 'Aug 2026',
     type: 'Professional Certificate',
+  },
+  {
+    title: 'Web Development & Design',
+    issuer: 'Oasis Infobyte',
+    issuedOn: 'Jan 2026',
+    type: 'Internship Certificate',
   },
 ]
 
@@ -247,22 +252,26 @@ export const achievements = [
 ]
 
 export const techStack = [
-  'HTML',
+  'Bootstrap',
   'CSS',
-  'JavaScript',
-  'React',
-  'Tailwind CSS',
-  'Node.js',
   'Express.js',
-  'MongoDB',
-  'SQL',
-  'Python',
-  'C',
+  'FastAPI',
+  'Firebase',
+  'Framer Motion',
   'Git',
   'GitHub',
-  'VS Code',
+  'HTML',
+  'JavaScript',
+  'Linux',
+  'MongoDB',
+  'Node.js',
+  'Postman',
+  'Python',
+  'React',
+  'SQL',
+  'Tailwind CSS',
   'Vercel',
-  'Framer Motion',
+  'VS Code',
 ]
 
 export const contactDetails = [
@@ -271,10 +280,4 @@ export const contactDetails = [
   { label: 'LinkedIn', value: 'Rohit Hazra', href: profile.linkedin, icon: BriefcaseBusiness },
   { label: 'GitHub', value: 'rohit-hazra', href: profile.github, icon: GitBranch },
   { label: 'Location', value: profile.location, href: '#', icon: Globe2 },
-]
-
-export const contactIntent = [
-  { title: 'MERN Applications', icon: MonitorSmartphone },
-  { title: 'Backend APIs', icon: Server },
-  { title: 'Clean UI Systems', icon: BadgeCheck },
 ]

@@ -190,6 +190,16 @@ a {
     box-shadow: 0 18px 42px var(--shadow-soft), 0 0 34px color-mix(in srgb, var(--accent-hover) 28%, transparent);
   }
 
+  .magnetic-button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+  }
+
+  .magnetic-button:disabled:hover {
+    background: var(--accent);
+    transform: none;
+  }
+
   .magnetic-button:focus-visible,
   .icon-button:focus-visible,
   .nav-link:focus-visible,
@@ -631,6 +641,34 @@ a {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
   }
 
+  .form-status {
+    @apply mt-4 rounded-xl border p-4 text-sm leading-6;
+  }
+
+  .form-status-failed {
+    color: var(--text-primary);
+    background: color-mix(in srgb, #ef4444 10%, var(--glass));
+    border-color: color-mix(in srgb, #ef4444 42%, var(--border));
+  }
+
+  .form-status-actions {
+    @apply mt-3 flex flex-wrap gap-3;
+  }
+
+  .form-status-actions button,
+  .form-status-actions a {
+    @apply inline-flex items-center justify-center rounded-lg border px-3 py-2 text-sm font-semibold;
+    color: var(--text-primary);
+    border-color: var(--border);
+    background: var(--glass-strong);
+  }
+
+  .form-status-actions button:hover,
+  .form-status-actions a:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: color-mix(in srgb, var(--accent) 12%, var(--glass));
+  }
+
   .contact-link {
     @apply flex items-center gap-3 rounded-lg border px-4 py-3;
     color: var(--text-secondary);
@@ -750,6 +788,16 @@ a {
   50% {
     opacity: 0;
   }
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.button-spinner {
+  animation: button-spin 0.8s linear infinite;
 }
 
 @media (max-width: 768px) {

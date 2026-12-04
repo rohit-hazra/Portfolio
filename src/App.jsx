@@ -1,4 +1,5 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
+import { useState } from 'react'
 import {
   achievements,
   aboutInfo,
@@ -25,8 +26,8 @@ import SectionTitle from './components/SectionTitle'
 import SkillNode from './components/SkillNode'
 import SocialLinks from './components/SocialLinks'
 import Timeline from './components/Timeline'
-import { Send, Sparkles } from 'lucide-react'
-import profilePhoto from './assets/profile_photo1.png'
+import { LoaderCircle, Send, Sparkles } from 'lucide-react'
+import profilePhoto from './assets/Rohit_Passport.png'
 
 const reveal = {
   initial: { opacity: 0, y: 32 },
@@ -180,7 +181,7 @@ function Certifications() {
         copy="Professional certifications and internship credentials that reflect my continuous learning and practical experience."
       />
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {certifications.map((certificate, index) => (
           <motion.div
             key={certificate.title}
@@ -196,63 +197,59 @@ function Certifications() {
               <div className="h-1 w-full bg-[linear-gradient(90deg,var(--accent),transparent)]" />
 
               {/* Certificate visual */}
-              <div className="relative mx-5 mt-5 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--glass-strong)] p-5">
+              <div className="relative mx-4 mt-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--glass-strong)] p-4">
                 <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[var(--accent)] opacity-10 blur-2xl transition-all duration-500 group-hover:scale-150" />
 
                 <div className="relative flex items-start justify-between">
-                  <div className="grid h-12 w-12 place-items-center rounded-xl border border-[var(--border)] bg-[var(--glass)] text-[var(--accent)]">
+                  <div className="grid h-10 w-10 place-items-center rounded-lg border border-[var(--border)] bg-[var(--glass)] text-[var(--accent)]">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="1.7"
-                      className="h-6 w-6"
+                      className="h-5 w-5"
                     >
                       <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
                       <path d="M8 7h8M8 11h8M8 15h5" />
                     </svg>
                   </div>
 
-                  <span className="rounded-full border border-[var(--border)] bg-[var(--glass)] px-3 py-1 text-xs font-medium text-secondary">
-                    {certificate.year}
+                  <span className="rounded-full border border-[var(--border)] bg-[var(--glass)] px-2.5 py-1 text-[11px] font-medium text-secondary">
+                    {certificate.issuedOn}
                   </span>
                 </div>
 
-                <div className="mt-7">
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
+                <div className="mt-5">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-accent">
                     {certificate.type}
                   </p>
 
-                  <div className="mt-3 h-px w-16 bg-[var(--accent)] opacity-60" />
+                  <div className="mt-2 h-px w-12 bg-[var(--accent)] opacity-60" />
 
-                  <p className="mt-3 text-xs text-secondary">
+                  <p className="mt-2 text-xs text-secondary">
                     Certificate of Achievement
                   </p>
                 </div>
               </div>
 
               {/* Certificate details */}
-              <div className="flex flex-1 flex-col p-5 pt-4">
-                <h3 className="text-primary text-xl font-semibold leading-snug transition-colors duration-300 group-hover:text-accent">
+              <div className="flex flex-1 flex-col p-4 pt-3">
+                <h3 className="text-primary text-lg font-semibold leading-snug transition-colors duration-300 group-hover:text-accent">
                   {certificate.title}
                 </h3>
 
-                <div className="mt-4 flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                <div className="mt-3 flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
 
                   <p className="text-sm text-secondary">
                     {certificate.issuer}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
                   <span className="text-xs text-secondary">
-                    Issued in {certificate.year}
+                    Issued in {certificate.issuedOn}
                   </span>
-
-                  {/* <span className="text-xs font-medium text-accent transition-transform duration-300 group-hover:translate-x-1">
-                    Verified Credential →
-                  </span> */}
                 </div>
               </div>
             </GlassCard>
@@ -345,11 +342,32 @@ function TechStack() {
 }
 
 function Contact() {
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
+  const [sendState, setSendState] = useState('idle')
+
+  const handleChange = ({ target: { name, value } }) => {
+    setFormData((current) => ({ ...current, [name]: value }))
+    if (sendState === 'failed') setSendState('idle')
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    setSendState('sending')
+
+    window.setTimeout(() => {
+      setSendState('failed')
+    }, 2000)
+  }
+
+  const directEmailHref = `mailto:${profile.email}?subject=${encodeURIComponent(
+    formData.subject || `Message from ${formData.name}`,
+  )}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`
+
   return (
     <section id="contact" className="section-shell pb-24">
       <SectionTitle
         eyebrow="Contact"
-        copy="Let’s connect about internships, full-time roles, or MERN projects. Use the form or reach out through any of the links below."
+        copy="Let’s connect about internships, full-time roles, or projects. Use the form or reach out through any of the links below."
       />
       <div className="grid gap-5 lg:grid-cols-[0.75fr_1.25fr]">
         <motion.div {...reveal}>
@@ -378,16 +396,26 @@ function Contact() {
           {...reveal}
           transition={{ ...reveal.transition, delay: 0.08 }}
           className="form-panel md:p-7"
+          onSubmit={handleSubmit}
         >
           <div className="grid gap-4 md:grid-cols-2">
-            <input aria-label="Name" placeholder="Name" className="field" />
-            <input aria-label="Email" type="email" placeholder="Email" className="field" />
+            <input aria-label="Name" name="name" value={formData.name} onChange={handleChange} placeholder="Name" className="field" required />
+            <input aria-label="Email" name="email" value={formData.email} onChange={handleChange} type="email" placeholder="Email" className="field" required />
           </div>
-          <input aria-label="Subject" placeholder="Subject" className="field mt-4" />
-          <textarea aria-label="Message" placeholder="Message" rows="6" className="field mt-4 resize-none" />
-          <AnimatedButton className="mt-5" icon={Send}>
-            Send Message
+          <input aria-label="Subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Subject (optional)" className="field mt-4" />
+          <textarea aria-label="Message" name="message" value={formData.message} onChange={handleChange} placeholder="Message" rows="4" className="field mt-4 resize-none" required />
+          <AnimatedButton className="mt-5" icon={sendState === 'sending' ? LoaderCircle : Send} iconClassName={sendState === 'sending' ? 'button-spinner' : ''} type="submit" disabled={sendState === 'sending'}>
+            {sendState === 'sending' ? 'Sending message...' : 'Send Message'}
           </AnimatedButton>
+          {sendState === 'failed' && (
+            <div className="form-status form-status-failed" role="alert">
+              <p>Sorry, we couldn’t send your message just now. Please try again or email me directly.</p>
+              <div className="form-status-actions">
+                <button type="button" onClick={() => setSendState('idle')}>Try again</button>
+                <a href={directEmailHref}>Email directly</a>
+              </div>
+            </div>
+          )}
         </motion.form>
       </div>
     </section>

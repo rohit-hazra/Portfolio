@@ -3,15 +3,20 @@ import { ArrowRight } from 'lucide-react'
 
 function AnimatedButton({
   children,
-  href = '#contact',
+  href,
   icon: Icon = ArrowRight,
   className = '',
   variant = 'primary',
   target,
   rel,
   download,
+  type = 'button',
+  onClick,
+  disabled = false,
+  iconClassName = '',
 }) {
   const Component = href ? 'a' : 'button'
+  const linkProps = href ? { href, target, rel, download } : { type }
 
   return (
     <motion.div
@@ -20,16 +25,15 @@ function AnimatedButton({
       className={`inline-flex ${className}`}
     >
       <Component
-        href={href}
-        target={target}
-        rel={rel}
-        download={download}
+        {...linkProps}
+        onClick={onClick}
+        disabled={disabled}
         className={`magnetic-button ${
           variant === 'ghost' ? 'magnetic-button-ghost' : ''
         }`}
       >
         <span>{children}</span>
-        <Icon size={18} aria-hidden="true" />
+        <Icon size={18} aria-hidden="true" className={iconClassName} />
       </Component>
     </motion.div>
   )
