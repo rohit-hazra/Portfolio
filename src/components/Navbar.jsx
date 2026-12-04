@@ -15,6 +15,7 @@ function Navbar() {
   const [active, setActive] = useState('home')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
   const { isDark, toggleTheme } = useTheme()
 
   useEffect(() => {
@@ -31,19 +32,31 @@ function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 767px)')
+    const updateViewport = () => {
+      setIsMobile(mediaQuery.matches)
+      if (!mediaQuery.matches) setOpen(false)
+    }
+
+    updateViewport()
+    mediaQuery.addEventListener('change', updateViewport)
+    return () => mediaQuery.removeEventListener('change', updateViewport)
+  }, [])
+
   const goTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     setOpen(false)
   }
 
   return (
-    <header className="fixed left-0 right-0 top-4 z-[90] px-4">
+    <header className="fixed left-0 right-0 top-3 z-[90] px-4 sm:top-4 sm:px-5">
       <motion.nav
         className="nav-shell"
         animate={{
-          width: scrolled ? "75%" : "92%",
-          paddingTop: scrolled ? 8 : 12,
-          paddingBottom: scrolled ? 8 : 12,
+          width: isMobile ? '100%' : scrolled ? '75%' : '92%',
+          paddingTop: scrolled && !isMobile ? 5 : 6,
+          paddingBottom: scrolled && !isMobile ? 5 : 6,
         }}
         transition={{
           duration: 0.45,

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   --background: #0f172a;
   --background-secondary: #1e293b;
   --card: #1e293b;
@@ -25,8 +27,8 @@
   color: var(--text-primary);
   background: var(--background);
   font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+    "Manrope", "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-optical-sizing: auto;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -63,6 +65,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -75,6 +79,13 @@ body {
   transition:
     background-color 320ms ease,
     color 320ms ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
 }
 
 button,
@@ -108,7 +119,7 @@ a {
 
 @layer components {
   .section-shell {
-    @apply mx-auto w-full max-w-7xl px-5 py-20 md:py-28;
+    @apply mx-auto w-full max-w-7xl px-5 py-16 sm:py-20 md:py-28;
   }
 
   .app-background {
@@ -134,6 +145,7 @@ a {
 
   .eyebrow {
     @apply text-sm font-semibold uppercase tracking-[0.32em];
+    font-family: var(--font-mono);
     color: var(--accent);
   }
 
@@ -231,7 +243,7 @@ a {
   }
 
   .nav-shell {
-    @apply mx-auto flex items-center justify-between rounded-full border px-4 backdrop-blur-2xl;
+    @apply mx-auto flex min-w-0 items-center justify-between rounded-full border px-3 sm:px-4 backdrop-blur-2xl;
 
     max-width: 80rem;
 
@@ -246,7 +258,7 @@ a {
   } */
 
   .brand-mark {
-    @apply grid h-11 w-11 place-items-center rounded-full text-base font-black;
+    @apply grid h-10 w-10 place-items-center rounded-full text-sm font-black;
     color: var(--button-text);
     background: var(--accent);
     box-shadow: 0 12px 34px var(--shadow-soft);
@@ -304,7 +316,7 @@ a {
   }
 
   .mobile-menu {
-    @apply mx-auto mt-3 max-w-sm rounded-2xl border p-3 backdrop-blur-2xl md:hidden;
+    @apply mx-auto mt-3 w-full max-w-sm rounded-2xl border p-3 backdrop-blur-2xl md:hidden;
     background: var(--glass-strong);
     border-color: var(--border);
     box-shadow: 0 18px 55px var(--shadow);
@@ -319,7 +331,7 @@ a {
   }
 
   .availability-badge {
-    @apply mb-6 inline-flex max-w-full items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium;
+    @apply mb-6 inline-flex max-w-full items-center justify-center gap-2 rounded-full border px-4 py-2 text-center text-sm font-medium;
     color: var(--text-secondary);
     background: color-mix(in srgb, var(--accent) 9%, var(--glass));
     border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
@@ -341,7 +353,7 @@ a {
   }
 
   .hero-heading strong {
-    @apply text-6xl font-black md:text-8xl lg:text-9xl;
+    @apply text-6xl font-bold md:text-8xl lg:text-9xl;
     background: linear-gradient(135deg, var(--text-primary), var(--accent-hover) 48%, var(--accent));
     -webkit-background-clip: text;
     background-clip: text;
@@ -350,8 +362,9 @@ a {
   }
 
   .hero-title {
-    @apply mt-5 inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-2 text-base font-semibold md:text-xl;
+    @apply mt-5 inline-flex min-h-11 max-w-full items-center justify-center rounded-full border px-5 py-2 text-center text-base font-semibold md:text-xl;
     min-width: min(100%, 19.5rem);
+    overflow-wrap: anywhere;
     color: var(--accent);
     background: color-mix(in srgb, var(--accent) 9%, var(--glass));
     border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
@@ -364,7 +377,7 @@ a {
   }
 
   .hero-intro {
-    @apply mt-6 max-w-3xl text-pretty text-base leading-7 md:text-xl md:leading-8;
+    @apply mt-6 max-w-5xl text-pretty text-base leading-7 md:text-xl md:leading-8;
     color: var(--text-secondary);
   }
 
@@ -395,11 +408,6 @@ a {
 
   .profile-photo {
     @apply h-full w-full object-cover;
-  }
-
-  .profile-photo-placeholder {
-    @apply grid h-full w-full place-items-center text-7xl font-black tracking-[-0.08em];
-    color: var(--accent);
   }
 
   .photo-badge {
@@ -495,6 +503,7 @@ a {
   .skill-chip,
   .chip {
     @apply rounded-full border px-3 py-1 text-xs;
+    font-family: var(--font-mono);
     color: var(--text-secondary);
     background: var(--glass);
     border-color: var(--border);
@@ -533,76 +542,6 @@ a {
     to {
       transform: rotate(360deg);
     }
-  }
-
-  .project-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: .6rem;
-    padding: 1.5rem;
-    text-align: center;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at top, rgba(6, 182, 212, .18), transparent 55%),
-      linear-gradient(135deg, #0f172a, #16213e);
-  }
-
-  .project-placeholder h3 {
-    color: var(--text-primary);
-    font-size: 1.35rem;
-    font-weight: 700;
-  }
-
-  .project-placeholder p {
-    color: var(--text-secondary);
-    max-width: 260px;
-    line-height: 1.5;
-  }
-
-  .visual-toolbar {
-    @apply flex gap-2 border-b p-3;
-    background: color-mix(in srgb, var(--background) 18%, transparent);
-    border-color: var(--border);
-  }
-
-  .visual-toolbar span {
-    @apply h-2.5 w-2.5 rounded-full;
-    background: color-mix(in srgb, var(--text-primary) 32%, transparent);
-  }
-
-  .visual-wave {
-    @apply absolute bottom-6 left-5 h-20 w-36 rounded-full border;
-    border-color: color-mix(in srgb, var(--accent) 34%, transparent);
-    filter: blur(0.2px);
-  }
-
-  .visual-bars {
-    @apply absolute bottom-5 right-5 flex items-end gap-2;
-  }
-
-  .visual-bars i {
-    @apply block w-3 rounded-full;
-    background: color-mix(in srgb, var(--accent-hover) 62%, transparent);
-  }
-
-  .visual-bars i:nth-child(1) {
-    @apply h-10;
-  }
-
-  .visual-bars i:nth-child(2) {
-    @apply h-16;
-  }
-
-  .visual-bars i:nth-child(3) {
-    @apply h-8;
-  }
-
-  .visual-bars i:nth-child(4) {
-    @apply h-20;
   }
 
   .timeline {
@@ -652,25 +591,10 @@ a {
 
   .period-pill {
     @apply rounded-full border px-3 py-1 text-xs uppercase tracking-[0.18em];
+    font-family: var(--font-mono);
     color: var(--text-muted);
     border-color: var(--border);
     background: var(--glass);
-  }
-
-  .tech-river {
-    @apply flex overflow-hidden rounded-2xl border py-4;
-    background: var(--glass);
-    border-color: var(--border);
-    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-  }
-
-  .tech-river span {
-    @apply mx-3 shrink-0 rounded-full border px-5 py-3 text-sm;
-    color: var(--text-secondary);
-    background: color-mix(in srgb, var(--background-secondary) 72%, var(--glass));
-    border-color: var(--border);
-    animation: river 24s linear infinite;
-    animation-delay: var(--delay);
   }
 
   .field {
@@ -697,32 +621,15 @@ a {
     border-color: var(--border);
   }
 
+  .contact-link > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .contact-link:hover {
     color: var(--text-primary);
     border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
     background: color-mix(in srgb, var(--accent) 10%, var(--glass));
-  }
-
-  .certificate-art {
-    @apply mb-8 h-28 rounded-xl border p-4;
-    background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--accent-hover) 24%, transparent), transparent 32%),
-      linear-gradient(135deg, color-mix(in srgb, var(--text-primary) 9%, transparent), color-mix(in srgb, var(--accent) 8%, transparent));
-    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
-  }
-
-  .certificate-art-inner {
-    @apply h-full rounded-lg border;
-    background: color-mix(in srgb, var(--background) 18%, transparent);
-    border-color: var(--border);
-  }
-
-  .loader-screen {
-    background: var(--background);
-  }
-
-  .loader-ring {
-    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
-    border-top-color: var(--accent-hover);
   }
 
   .scroll-progress {
@@ -796,32 +703,6 @@ a {
     background-size: 34px 34px, 68px 68px, 68px 68px;
   }
 
-  .aurora-sheet {
-    @apply absolute h-72 w-72 rounded-full blur-3xl;
-    animation: float 9s ease-in-out infinite;
-  }
-
-  .aurora-sheet-one {
-    @apply left-[12%] top-[18%];
-    background: color-mix(in srgb, var(--accent-hover) 18%, transparent);
-  }
-
-  .aurora-sheet-two {
-    @apply bottom-[12%] right-[10%];
-    background: color-mix(in srgb, #60a5fa 14%, transparent);
-    animation-delay: -3s;
-  }
-
-  .particle-field {
-    @apply absolute inset-0 opacity-30;
-    background-image: radial-gradient(var(--noise-dot) 1px, transparent 1px);
-    background-size: 90px 90px;
-    animation: drift 18s linear infinite;
-  }
-
-  :root[data-theme="light"] .particle-field {
-    opacity: 0.08;
-  }
 }
 
 @keyframes float {
@@ -833,18 +714,6 @@ a {
 
   50% {
     transform: translateY(-12px);
-  }
-}
-
-@keyframes drift {
-  to {
-    background-position: 90px 90px;
-  }
-}
-
-@keyframes river {
-  to {
-    transform: translateX(-50vw);
   }
 }
 
@@ -867,6 +736,10 @@ a {
 }
 
 @media (max-width: 768px) {
+  .section-shell {
+    padding-inline: 1rem;
+  }
+
   .hero-section {
     min-height: 100svh;
     padding-top: 6rem;
@@ -894,6 +767,18 @@ a {
     padding-inline: 0.85rem;
   }
 
+  .availability-badge span {
+    overflow-wrap: anywhere;
+  }
+
+  .photo-badge {
+    bottom: 1.5rem;
+  }
+
+  .contact-link {
+    align-items: flex-start;
+  }
+
   .back-home-button {
     right: 1.25rem;
     bottom: 1.25rem;
@@ -901,6 +786,71 @@ a {
     width: 3rem;
     border-radius: 1rem;
   }
+}
+
+@media (max-width: 520px) {
+  .hero-actions,
+  .hero-actions > div,
+  .hero-actions .inline-flex,
+  .hero-actions .magnetic-button {
+    width: 100%;
+  }
+
+  .hero-actions > div {
+    gap: 0.75rem;
+  }
+
+  .hero-actions .magnetic-button {
+    min-height: 3rem;
+  }
+
+  .form-panel .magnetic-button {
+    width: 100%;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+
+  .timeline-item {
+    gap: 0.75rem;
+    padding-left: 0;
+  }
+
+  .timeline-marker {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+
+  .timeline-panel {
+    padding: 1rem;
+  }
+
+  .period-pill {
+    letter-spacing: 0.12em;
+  }
+
+  .project-title-button {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-section {
+    padding-inline: 1rem;
+  }
+
+  .hero-title {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 1rem;
+  }
+
+  .social-link {
+    padding-inline: 0.75rem;
+  }
+
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
@@ -923,6 +873,15 @@ a {
   line-height: 1.2;
   text-align: left;
   transition: color 180ms ease, transform 180ms ease;
+}
+
+.project-category {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .project-title-button:hover,
@@ -968,7 +927,7 @@ a {
 .project-modal-content h2 { margin: 0.65rem 2.5rem 1rem 0; color: var(--text-primary); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
 .project-modal-description { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.75; }
 .project-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: 2rem; }
-.project-modal-label { margin: 0 0 0.75rem; color: var(--accent); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.project-modal-label { margin: 0 0 0.75rem; color: var(--accent); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
 .project-modal ul { margin: 0; padding: 0; list-style: none; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.75; }
 .project-modal li::before { content: '—'; margin-right: 0.45rem; color: var(--accent); }
 .project-modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.8rem; }
@@ -977,9 +936,29 @@ a {
 .project-modal-close { position: absolute; z-index: 2; top: 0.85rem; right: 0.85rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--border); border-radius: 50%; background: var(--glass-strong); color: var(--text-primary); }
 
 @media (max-width: 700px) {
+  .project-modal-backdrop { padding: 0.75rem; }
   .project-modal { grid-template-columns: 1fr; max-height: calc(100svh - 1.5rem); }
-  .project-modal > img { min-height: 210px; max-height: 280px; }
-  .project-modal-content { padding: 1.5rem; }
+  .project-modal > img { min-height: 190px; max-height: 280px; }
+  .project-modal-content { padding: 1.25rem; }
   .project-modal-grid { grid-template-columns: 1fr; gap: 1.25rem; }
   .project-modal-footer { align-items: flex-start; flex-direction: column; }
+}
+
+@media (hover: none) {
+  .project-card:hover,
+  .skill-node:hover,
+  .about-photo-card:hover .photo-frame {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

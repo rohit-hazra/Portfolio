@@ -74,12 +74,7 @@ function About() {
           <GlassCard className="about-photo-card">
             <div className="photo-glow" />
             <div className="photo-frame">
-              {/* Replace this placeholder with your real image: */}
               <img src={profilePhoto} alt="Rohit Hazra" className="profile-photo" />
-
-              {/* <div className="profile-photo-placeholder" aria-label="Rohit Hazra photo placeholder">
-                RH
-              </div> */}
             </div>
             <div className="photo-badge">MERN Developer</div>
           </GlassCard>
