@@ -25,9 +25,9 @@ export const profile = {
   name: 'Rohit Hazra',
   shortName: 'Rohit',
   title: 'MERN Full Stack Developer',
-  availability: 'Available for Internship & Full-Time Opportunities',
+  availability: 'Open to Internships & Full-Time Roles',
   intro:
-    'I build modern, scalable, and responsive web applications with the MERN stack. My work focuses on clean interfaces, secure backend flows, and user-friendly experiences while I continue sharpening my skills with modern tools and technologies.',
+    'I build modern, responsive web applications with the MERN stack, leveraging AI tools to create scalable solutions and deliver better user experiences.',
   resumeHref: resumePdf,
   location: 'Balasore, Odisha, 756083',
   email: 'l.rohit.hazra@gmail.com',
