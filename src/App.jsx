@@ -58,11 +58,11 @@ function App() {
         <Achievements />
         <TechStack />
         <Contact />
-        <section className="footer-shell pt-0">
-          <div className="footer-quote">
-            <Quote className="footer-quote-icon" size={28} aria-hidden="true" />
-            <blockquote>“Thinking should become your capital asset, no matter whatever ups and downs you come across in your life.”</blockquote>
-            <cite>— Dr. A.P.J. Abdul Kalam</cite>
+        <section className="relative px-5 pb-10 text-center [background:linear-gradient(180deg,transparent,color-mix(in_srgb,var(--accent)_5%,var(--background-secondary)))]">
+          <div className="relative mx-auto max-w-3xl overflow-hidden rounded-2xl border border-[color:color-mix(in_srgb,var(--accent)_26%,var(--border))] bg-[color:color-mix(in_srgb,var(--accent)_6%,var(--glass-strong))] px-6 py-8 shadow-[0_18px_48px_var(--shadow-soft)] before:absolute before:-right-14 before:-top-14 before:h-36 before:w-36 before:rounded-full before:bg-[color:color-mix(in_srgb,var(--accent)_16%,transparent)] before:blur-3xl md:px-10">
+            <Quote className="relative mx-auto mb-4 text-[var(--accent)]" size={28} aria-hidden="true" />
+            <blockquote className="relative m-0 text-lg font-medium leading-8 text-[var(--text-primary)] md:text-xl">“Thinking should become your capital asset, no matter whatever ups and downs you come across in your life.”</blockquote>
+            <cite className="relative mt-5 block text-sm font-semibold tracking-wide text-[var(--accent)] not-italic">— Dr. A.P.J. Abdul Kalam</cite>
           </div>
         </section>
       </main>

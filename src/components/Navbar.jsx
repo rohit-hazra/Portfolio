@@ -52,7 +52,7 @@ function Navbar() {
   return (
     <header className="fixed left-0 right-0 top-3 z-[90] px-4 sm:top-4 sm:px-5">
       <motion.nav
-        className="nav-shell"
+        className="mx-auto flex min-w-0 max-w-[80rem] items-center justify-between rounded-full border border-[var(--border)] bg-[var(--glass-strong)] px-3 shadow-[0_18px_55px_var(--shadow)] backdrop-blur-2xl sm:px-4"
         animate={{
           width: isMobile ? '100%' : scrolled ? '75%' : '92%',
           paddingTop: scrolled && !isMobile ? 5 : 6,
@@ -63,13 +63,13 @@ function Navbar() {
           ease: [0.22, 1, 0.36, 1],
         }}
       >
-        <button type="button" onClick={() => goTo('home')} className="brand-mark" aria-label="Go to home">
+        <button type="button" onClick={() => goTo('home')} className="grid h-10 w-10 place-items-center rounded-full bg-[var(--accent)] text-sm font-black text-[var(--button-text)] shadow-[0_12px_34px_var(--shadow-soft)] transition-transform hover:scale-105 hover:rotate-[-3deg] hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-[var(--accent-hover)] focus-visible:outline-offset-3" aria-label="Go to home">
           RH
         </button>
         <div className="hidden items-center gap-1 md:flex">
           {links.map(([label, id]) => (
-            <button key={id} type="button" onClick={() => goTo(id)} className="nav-link">
-              {active === id && <motion.span layoutId="active-pill" className="active-pill" />}
+            <button key={id} type="button" onClick={() => goTo(id)} className="relative rounded-full px-4 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-hover)] focus-visible:outline-offset-3">
+              {active === id && <motion.span layoutId="active-pill" className="absolute inset-0 -z-10 rounded-full ring-1 [background:color-mix(in_srgb,var(--accent)_11%,var(--glass))] [--tw-ring-color:color-mix(in_srgb,var(--accent)_20%,var(--border))]" />}
               <span>{label}</span>
             </button>
           ))}
@@ -77,7 +77,7 @@ function Navbar() {
         <div className="flex items-center gap-2">
           <motion.button
             type="button"
-            className="theme-toggle"
+            className="relative grid h-10 w-10 place-items-center rounded-full border border-[var(--border)] bg-[var(--glass)] text-[var(--text-secondary)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_7%,transparent)] hover:border-[color:color-mix(in_srgb,var(--accent)_38%,var(--border))] hover:text-[var(--text-primary)] hover:shadow-[0_0_24px_color-mix(in_srgb,var(--accent)_18%,transparent)] focus-visible:outline-2 focus-visible:outline-[var(--accent-hover)] focus-visible:outline-offset-3"
             onClick={toggleTheme}
             aria-label="Change theme"
             aria-pressed={isDark}
@@ -87,7 +87,7 @@ function Navbar() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={isDark ? 'moon' : 'sun'}
-                className="theme-toggle-emoji"
+                className="grid place-items-center text-lg leading-none"
                 initial={{ rotate: -90, scale: 0.45, opacity: 0 }}
                 animate={{ rotate: 0, scale: 1, opacity: 1 }}
                 exit={{ rotate: 90, scale: 0.4, opacity: 0 }}
@@ -114,10 +114,10 @@ function Navbar() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="mobile-menu"
+            className="mx-auto mt-3 w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--glass-strong)] p-3 shadow-[0_18px_55px_var(--shadow)] backdrop-blur-2xl md:hidden"
           >
             {links.map(([label, id]) => (
-              <button key={id} type="button" onClick={() => goTo(id)} className="mobile-link">
+              <button key={id} type="button" onClick={() => goTo(id)} className="block w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-[var(--text-secondary)] hover:bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--accent-hover)] focus-visible:outline-offset-3">
                 {label}
               </button>
             ))}
