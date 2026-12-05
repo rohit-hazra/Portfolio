@@ -295,7 +295,7 @@ a {
   }
 
   .theme-toggle {
-    @apply relative grid h-10 w-[4.65rem] grid-cols-2 items-center rounded-full border p-1;
+    @apply relative grid h-10 w-10 place-items-center rounded-full border;
     color: var(--text-secondary);
     background: var(--glass);
     border-color: var(--border);
@@ -308,11 +308,8 @@ a {
     box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 18%, transparent);
   }
 
-  .theme-toggle-thumb {
-    @apply absolute left-1 top-1 grid h-8 w-8 place-items-center rounded-full;
-    color: var(--button-text);
-    background: var(--accent);
-    box-shadow: 0 8px 24px var(--shadow-soft);
+  .theme-toggle-emoji {
+    @apply grid place-items-center text-lg leading-none;
   }
 
   .mobile-link {
@@ -437,21 +434,13 @@ a {
     @apply h-full w-full object-cover;
   }
 
-  .photo-badge {
-    @apply absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border px-4 py-2 text-sm font-semibold backdrop-blur-xl;
-    color: var(--button-text);
-    background: var(--accent);
-    border-color: color-mix(in srgb, var(--accent-hover) 40%, transparent);
-    box-shadow: 0 16px 36px var(--shadow-soft);
-  }
-
   .about-photo-card:hover .photo-frame {
     transform: translateY(-0.25rem);
     box-shadow: 0 26px 80px var(--shadow), 0 0 44px var(--shadow-soft);
   }
 
   .info-grid {
-    @apply grid gap-3 sm:grid-cols-2;
+    @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-3;
   }
 
   .info-tile {
@@ -534,6 +523,67 @@ a {
     color: var(--text-secondary);
     background: var(--glass);
     border-color: var(--border);
+  }
+
+  .tech-cloud {
+    @apply mx-auto mt-10 flex max-w-6xl flex-wrap justify-center gap-3;
+  }
+
+  .tech-pill {
+    --tech-color: var(--accent);
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold;
+    color: var(--tech-color);
+    background: color-mix(in srgb, var(--tech-color) 9%, var(--glass-strong));
+    border-color: color-mix(in srgb, var(--tech-color) 35%, var(--border));
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--tech-color) 8%, transparent);
+    transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .tech-pill:hover {
+    background: color-mix(in srgb, var(--tech-color) 16%, var(--glass-strong));
+    border-color: color-mix(in srgb, var(--tech-color) 62%, var(--border));
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--tech-color) 18%, transparent);
+  }
+
+  .tech-pill[data-tone="amber"] { --tech-color: #f59e0b; }
+  .tech-pill[data-tone="blue"] { --tech-color: #60a5fa; }
+  .tech-pill[data-tone="cyan"] { --tech-color: #22d3ee; }
+  .tech-pill[data-tone="green"] { --tech-color: #34d399; }
+  .tech-pill[data-tone="orange"] { --tech-color: #fb923c; }
+  .tech-pill[data-tone="pink"] { --tech-color: #f472b6; }
+  .tech-pill[data-tone="slate"] { --tech-color: #94a3b8; }
+  .tech-pill[data-tone="teal"] { --tech-color: #2dd4bf; }
+  .tech-pill[data-tone="violet"] { --tech-color: #a78bfa; }
+  .tech-pill[data-tone="yellow"] { --tech-color: #facc15; }
+
+  .section-heading {
+    @apply relative inline-block;
+  }
+
+  .section-heading::after {
+    content: "";
+    position: absolute;
+    bottom: -0.7rem;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .section-heading::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    bottom: -0.86rem;
+    left: 50%;
+    width: 0.34rem;
+    height: 0.34rem;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: var(--accent-hover);
+    box-shadow: 0 0 0.7rem color-mix(in srgb, var(--accent) 80%, transparent);
   }
 
   .project-perspective {
@@ -692,13 +742,46 @@ a {
   }
 
   .footer-shell {
-    @apply border-t px-5 py-8 text-center text-sm;
-    color: var(--text-muted);
-    border-color: var(--border);
+    @apply relative px-5 py-10 text-center;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 5%, var(--background-secondary)));
+  }
+
+  .footer-quote {
+    @apply relative mx-auto max-w-3xl overflow-hidden rounded-2xl border px-6 py-8 md:px-10;
+    background: color-mix(in srgb, var(--accent) 6%, var(--glass-strong));
+    border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+    box-shadow: 0 18px 48px var(--shadow-soft);
+  }
+
+  .footer-quote::before {
+    content: "";
+    position: absolute;
+    top: -3.5rem;
+    right: -3.5rem;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    filter: blur(1.5rem);
+  }
+
+  .footer-quote-icon {
+    @apply relative mx-auto mb-4;
+    color: var(--accent);
+  }
+
+  .footer-quote blockquote {
+    @apply relative m-0 text-lg font-medium leading-8 md:text-xl;
+    color: var(--text-primary);
+  }
+
+  .footer-quote cite {
+    @apply relative mt-5 block text-sm font-semibold tracking-wide not-italic;
+    color: var(--accent);
   }
 
   .back-home-button {
-    @apply fixed z-[75] grid h-14 w-14 place-items-center overflow-hidden rounded-2xl border outline-none;
+    @apply fixed z-[75] grid h-14 w-14 place-items-center overflow-hidden rounded-full border outline-none;
     right: 2rem;
     bottom: 2rem;
     color: #0f172a;
@@ -722,7 +805,7 @@ a {
   }
 
   .back-home-ripple {
-    @apply absolute inset-0 scale-0 rounded-2xl opacity-0;
+    @apply absolute inset-0 scale-0 rounded-full opacity-0;
     background: radial-gradient(circle, rgba(248, 250, 252, 0.45), transparent 62%);
   }
 
@@ -870,7 +953,7 @@ a {
     bottom: 1.25rem;
     height: 3rem;
     width: 3rem;
-    border-radius: 1rem;
+    border-radius: 9999px;
   }
 }
 

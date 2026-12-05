@@ -1,5 +1,6 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useState } from 'react'
+import SimpleIcons from 'react-simple-icons'
 import {
   achievements,
   aboutInfo,
@@ -24,9 +25,8 @@ import Navbar from './components/Navbar'
 import ProjectCard from './components/ProjectCard'
 import SectionTitle from './components/SectionTitle'
 import SkillNode from './components/SkillNode'
-import SocialLinks from './components/SocialLinks'
 import Timeline from './components/Timeline'
-import { LoaderCircle, Send, Sparkles } from 'lucide-react'
+import { LoaderCircle, Quote, Send, Sparkles } from 'lucide-react'
 import profilePhoto from './assets/Rohit_Passport.png'
 
 const reveal = {
@@ -35,6 +35,8 @@ const reveal = {
   viewport: { once: true, margin: '-80px' },
   transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
 }
+
+const SimpleIcon = SimpleIcons.default
 
 function App() {
   const { scrollYProgress } = useScroll()
@@ -56,7 +58,15 @@ function App() {
         <Achievements />
         <TechStack />
         <Contact />
+        <section className="footer-shell pt-0">
+          <div className="footer-quote">
+            <Quote className="footer-quote-icon" size={28} aria-hidden="true" />
+            <blockquote>“Thinking should become your capital asset, no matter whatever ups and downs you come across in your life.”</blockquote>
+            <cite>— Dr. A.P.J. Abdul Kalam</cite>
+          </div>
+        </section>
       </main>
+      <div className="mx-5 h-px bg-[var(--border)]" aria-hidden="true" />
       <BackToTopButton />
       <Footer />
     </>
@@ -77,7 +87,6 @@ function About() {
             <div className="photo-frame">
               <img src={profilePhoto} alt="Rohit Hazra" className="profile-photo" />
             </div>
-            <div className="photo-badge">MERN Developer</div>
           </GlassCard>
         </motion.div>
         <motion.div {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
@@ -285,58 +294,31 @@ function TechStack() {
         copy="The stack I use to move from idea to deployed application."
       />
       <motion.div
-      {...reveal}
-      className="relative mx-auto mt-10 max-w-6xl"
-    >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {techStack.map((tech, index) => (
+        {...reveal}
+        className="tech-cloud"
+      >
+        {techStack.map(({ name, icon: Icon, brandIcon, tone }, index) => (
           <motion.div
-            key={tech}
+            key={name}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{
-              duration: 0.5,
-              delay: index * 0.06,
+              duration: 0.42,
+              delay: index * 0.045,
             }}
             whileHover={{
-              y: -8,
-              scale: 1.04,
+              y: -3,
+              scale: 1.02,
             }}
-            className="group relative"
+            className="tech-pill"
+            data-tone={tone}
           >
-            <div className="relative flex min-h-[105px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--glass-strong)] p-4 text-center backdrop-blur-xl transition-all duration-300 hover:border-[var(--accent)] hover:shadow-[0_12px_40px_var(--shadow)]">
-              
-              {/* Hover glow */}
-              <div className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-[var(--accent)] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-20" />
-
-              {/* Index */}
-              <span className="absolute right-3 top-3 text-[10px] font-medium text-secondary opacity-50">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-
-              {/* Icon placeholder */}
-              <div className="relative mb-3 grid h-11 w-11 place-items-center rounded-xl border border-[var(--border)] bg-[var(--glass)] text-sm font-bold text-accent transition-all duration-300 group-hover:scale-110 group-hover:border-[var(--accent)]">
-                {tech
-                  .split(' ')
-                  .map((word) => word[0])
-                  .join('')
-                  .slice(0, 2)
-                  .toUpperCase()}
-              </div>
-
-              {/* Technology name */}
-              <span className="relative text-sm font-medium text-primary transition-colors duration-300 group-hover:text-accent">
-                {tech}
-              </span>
-
-              {/* Bottom indicator */}
-              <div className="absolute bottom-0 left-1/2 h-[2px] w-0 -translate-x-1/2 bg-[var(--accent)] transition-all duration-300 group-hover:w-1/2" />
-            </div>
+            {brandIcon ? <SimpleIcon name={brandIcon} size={19} aria-hidden="true" /> : <Icon size={19} strokeWidth={2} aria-hidden="true" />}
+            <span>{name}</span>
           </motion.div>
         ))}
-      </div>
-    </motion.div>
+      </motion.div>
     </section>
   )
 }
@@ -373,13 +355,13 @@ function Contact() {
         <motion.div {...reveal}>
           <GlassCard className="h-full p-6">
             <div className="space-y-4">
-              {contactDetails.map(({ label, value, href, icon: Icon }) => (
+              {contactDetails.map(({ label, value, href, icon: Icon, brandIcon }) => (
                 <a
                   key={label}
                   href={href}
                   className="contact-link"
                 >
-                  <Icon size={18} className="text-accent" />
+                  {brandIcon ? <SimpleIcon name={brandIcon} size={18} className="text-accent" aria-hidden="true" /> : <Icon size={18} className="text-accent" aria-hidden="true" />}
                   <span>
                     <span className="block text-xs uppercase tracking-[0.2em] opacity-70">{label}</span>
                     <strong className="font-medium">{value}</strong>
@@ -387,9 +369,9 @@ function Contact() {
                 </a>
               ))}
             </div>
-            <div className="mt-8">
+            {/* <div className="mt-8">
               <SocialLinks />
-            </div>
+            </div> */}
           </GlassCard>
         </motion.div>
         <motion.form
@@ -403,7 +385,7 @@ function Contact() {
             <input aria-label="Email" name="email" value={formData.email} onChange={handleChange} type="email" placeholder="Email" className="field" required />
           </div>
           <input aria-label="Subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Subject (optional)" className="field mt-4" />
-          <textarea aria-label="Message" name="message" value={formData.message} onChange={handleChange} placeholder="Message" rows="4" className="field mt-4 resize-none" required />
+          <textarea aria-label="Message" name="message" value={formData.message} onChange={handleChange} placeholder="Message" rows="3" className="field mt-4 resize-none" required />
           <AnimatedButton className="mt-5" icon={sendState === 'sending' ? LoaderCircle : Send} iconClassName={sendState === 'sending' ? 'button-spinner' : ''} type="submit" disabled={sendState === 'sending'}>
             {sendState === 'sending' ? 'Sending message...' : 'Send Message'}
           </AnimatedButton>

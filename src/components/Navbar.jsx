@@ -79,37 +79,23 @@ function Navbar() {
             type="button"
             className="theme-toggle"
             onClick={toggleTheme}
-            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            aria-label="Change theme"
             aria-pressed={isDark}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
           >
-            <motion.span
-              className="theme-toggle-thumb"
-              animate={{
-                x: isDark ? 33 : 0,
-                rotate: isDark ? 360 : 0,
-                scale: [0.94, 1.08, 1],
-              }}
-              transition={{
-                x: { type: 'spring', stiffness: 420, damping: 28 },
-                rotate: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
-                scale: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
-              }}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={isDark ? 'moon' : 'sun'}
-                  className="grid place-items-center"
-                  initial={{ rotate: -90, scale: 0.45, opacity: 0 }}
-                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
-                  exit={{ rotate: 90, scale: 0.4, opacity: 0 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {isDark ? <Moon size={16} /> : <Sun size={16} />}
-                </motion.span>
-              </AnimatePresence>
-            </motion.span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isDark ? 'moon' : 'sun'}
+                className="theme-toggle-emoji"
+                initial={{ rotate: -90, scale: 0.45, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 90, scale: 0.4, opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {isDark ? <Moon size={17} /> : <Sun size={17} />}
+              </motion.span>
+            </AnimatePresence>
           </motion.button>
           <button
             type="button"
