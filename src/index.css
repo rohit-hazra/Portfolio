@@ -429,10 +429,6 @@ a {
     border-color: var(--border);
   }
 
-  .tech-cloud {
-    @apply mx-auto mt-10 flex max-w-6xl flex-wrap justify-center gap-3;
-  }
-
   .tech-pill {
     --tech-color: var(--accent);
     @apply inline-flex items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold;

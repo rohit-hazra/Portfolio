@@ -295,7 +295,7 @@ function TechStack() {
       />
       <motion.div
         {...reveal}
-        className="tech-cloud"
+        className="mx-auto mt-10 flex max-w-6xl flex-wrap justify-center gap-3"
       >
         {techStack.map(({ name, icon: Icon, brandIcon, tone }, index) => (
           <motion.div
