@@ -63,8 +63,10 @@ function Navbar() {
           ease: [0.22, 1, 0.36, 1],
         }}
       >
-        <button type="button" onClick={() => goTo('home')} className="grid h-10 w-10 place-items-center rounded-full bg-[var(--accent)] text-sm font-black text-[var(--button-text)] shadow-[0_12px_34px_var(--shadow-soft)] transition-transform hover:scale-105 hover:rotate-[-3deg] hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-[var(--accent-hover)] focus-visible:outline-offset-3" aria-label="Go to home">
-          RH
+        <button type="button" onClick={() => goTo('home')} className="relative isolate inline-grid min-w-10 place-items-center px-1 text-xl font-black tracking-[0.03em] transition-transform duration-300 before:pointer-events-none before:absolute before:inset-x-0 before:top-1/2 before:-z-10 before:h-5 before:-translate-y-1/2 before:rounded-full before:bg-[var(--accent)] before:opacity-35 before:blur-xl before:animate-pulse hover:scale-110 hover:before:opacity-55 focus-visible:outline-2 focus-visible:outline-[var(--accent-hover)] focus-visible:outline-offset-3" aria-label="Go to home">
+          <span className="relative z-10 bg-gradient-to-br from-[var(--accent-hover)] via-[var(--accent)] to-[var(--accent-hover)] bg-clip-text text-transparent font-black [-webkit-text-stroke:1.2px_var(--accent)] drop-shadow-[0_0_8px_color-mix(in_srgb,var(--accent)_88%,transparent)]">
+            RH
+          </span>
         </button>
         <div className="hidden items-center gap-1 md:flex">
           {links.map(([label, id]) => (

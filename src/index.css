@@ -183,10 +183,6 @@ a {
 
   .magnetic-button:focus-visible,
   .icon-button:focus-visible,
-  .nav-link:focus-visible,
-  .mobile-link:focus-visible,
-  .theme-toggle:focus-visible,
-  .brand-mark:focus-visible,
   .social-link:focus-visible {
     outline: 2px solid var(--accent-hover);
     outline-offset: 3px;
@@ -305,7 +301,7 @@ a {
   }
 
   .hero-intro {
-    @apply mt-6 max-w-5xl text-pretty text-base leading-7 md:text-xl md:leading-8;
+    @apply mt-4 max-w-5xl text-pretty text-base leading-7 md:text-xl md:leading-8;
     color: var(--text-secondary);
   }
 
@@ -314,7 +310,7 @@ a {
   }
 
   .hero-socials {
-    @apply mt-7;
+    @apply mt-4;
   }
 
   .about-photo-card {
@@ -519,59 +515,6 @@ a {
     to {
       transform: rotate(360deg);
     }
-  }
-
-  .timeline {
-    @apply relative mt-10 space-y-5;
-  }
-
-  .timeline::before {
-    content: "";
-    @apply absolute bottom-0 left-5 top-0 w-px md:left-6;
-    background: var(--border);
-  }
-
-  .timeline-item {
-    @apply relative grid gap-4 pl-14 md:grid-cols-[auto_1fr] md:pl-0;
-  }
-
-  .timeline-marker {
-    @apply absolute left-0 top-1 grid h-10 w-10 place-items-center rounded-full border md:relative md:left-auto;
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, var(--glass));
-    border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
-  }
-
-  .timeline-panel {
-    @apply rounded-2xl border p-5 backdrop-blur-xl;
-    background: var(--glass);
-    border-color: var(--border);
-  }
-
-  .timeline-panel:hover {
-    border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
-  }
-
-  .timeline-list {
-    @apply mt-4 grid gap-2 text-sm;
-    color: var(--text-secondary);
-  }
-
-  .timeline-list li {
-    @apply flex gap-2;
-  }
-
-  .timeline-list span {
-    @apply mt-2 h-1.5 w-1.5 shrink-0 rounded-full;
-    background: var(--accent-hover);
-  }
-
-  .period-pill {
-    @apply rounded-full border px-3 py-1 text-xs uppercase tracking-[0.18em];
-    font-family: var(--font-mono);
-    color: var(--text-muted);
-    border-color: var(--border);
-    background: var(--glass);
   }
 
   .field {
@@ -809,29 +752,6 @@ a {
 
   .form-panel .magnetic-button {
     width: 100%;
-  }
-
-  .timeline::before {
-    display: none;
-  }
-
-  .timeline-item {
-    gap: 0.75rem;
-    padding-left: 0;
-  }
-
-  .timeline-marker {
-    position: relative;
-    top: auto;
-    left: auto;
-  }
-
-  .timeline-panel {
-    padding: 1rem;
-  }
-
-  .period-pill {
-    letter-spacing: 0.12em;
   }
 
   .project-title-button {
