@@ -1,11 +1,9 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { useState } from 'react'
 import SimpleIcons from 'react-simple-icons'
 import {
   achievements,
   aboutInfo,
   certifications,
-  contactDetails,
   education,
   experience,
   profile,
@@ -14,10 +12,10 @@ import {
   stats,
   techStack,
 } from './data/portfolio'
-import AnimatedButton from './components/AnimatedButton'
 import BackToTopButton from './components/BackToTopButton'
 import BackgroundEffects from './components/BackgroundEffects'
 import Counter from './components/Counter'
+import Contact from './components/Contact'
 import Footer from './components/Footer'
 import GlassCard from './components/GlassCard'
 import Hero from './components/Hero'
@@ -26,7 +24,7 @@ import ProjectCard from './components/ProjectCard'
 import SectionTitle from './components/SectionTitle'
 import SkillNode from './components/SkillNode'
 import Timeline from './components/Timeline'
-import { LoaderCircle, Quote, Send, Sparkles } from 'lucide-react'
+import { Quote, Sparkles } from 'lucide-react'
 import profilePhoto from './assets/Rohit_Passport.png'
 
 const reveal = {
@@ -319,87 +317,6 @@ function TechStack() {
           </motion.div>
         ))}
       </motion.div>
-    </section>
-  )
-}
-
-function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
-  const [sendState, setSendState] = useState('idle')
-
-  const handleChange = ({ target: { name, value } }) => {
-    setFormData((current) => ({ ...current, [name]: value }))
-    if (sendState === 'failed') setSendState('idle')
-  }
-
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    setSendState('sending')
-
-    window.setTimeout(() => {
-      setSendState('failed')
-    }, 2000)
-  }
-
-  const directEmailHref = `mailto:${profile.email}?subject=${encodeURIComponent(
-    formData.subject || `Message from ${formData.name}`,
-  )}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`
-
-  return (
-    <section id="contact" className="section-shell pb-24">
-      <SectionTitle
-        eyebrow="Contact"
-        copy="Let’s connect about internships, full-time roles, or projects. Use the form or reach out through any of the links below."
-      />
-      <div className="grid gap-5 lg:grid-cols-[0.75fr_1.25fr]">
-        <motion.div {...reveal}>
-          <GlassCard className="h-full p-6">
-            <div className="space-y-4">
-              {contactDetails.map(({ label, value, href, icon: Icon, brandIcon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="contact-link"
-                >
-                  {brandIcon ? <SimpleIcon name={brandIcon} size={18} className="text-accent" aria-hidden="true" /> : <Icon size={18} className="text-accent" aria-hidden="true" />}
-                  <span>
-                    <span className="block text-xs uppercase tracking-[0.2em] opacity-70">{label}</span>
-                    <strong className="font-medium">{value}</strong>
-                  </span>
-                </a>
-              ))}
-            </div>
-            {/* <div className="mt-8">
-              <SocialLinks />
-            </div> */}
-          </GlassCard>
-        </motion.div>
-        <motion.form
-          {...reveal}
-          transition={{ ...reveal.transition, delay: 0.08 }}
-          className="form-panel md:p-7"
-          onSubmit={handleSubmit}
-        >
-          <div className="grid gap-4 md:grid-cols-2">
-            <input aria-label="Name" name="name" value={formData.name} onChange={handleChange} placeholder="Name" className="field" required />
-            <input aria-label="Email" name="email" value={formData.email} onChange={handleChange} type="email" placeholder="Email" className="field" required />
-          </div>
-          <input aria-label="Subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Subject (optional)" className="field mt-4" />
-          <textarea aria-label="Message" name="message" value={formData.message} onChange={handleChange} placeholder="Message" rows="3" className="field mt-4 resize-none" required />
-          <AnimatedButton className="mt-5" icon={sendState === 'sending' ? LoaderCircle : Send} iconClassName={sendState === 'sending' ? 'button-spinner' : ''} type="submit" disabled={sendState === 'sending'}>
-            {sendState === 'sending' ? 'Sending message...' : 'Send Message'}
-          </AnimatedButton>
-          {sendState === 'failed' && (
-            <div className="form-status form-status-failed" role="alert">
-              <p>Sorry, we couldn’t send your message just now. Please try again or email me directly.</p>
-              <div className="form-status-actions">
-                <button type="button" onClick={() => setSendState('idle')}>Try again</button>
-                <a href={directEmailHref}>Email directly</a>
-              </div>
-            </div>
-          )}
-        </motion.form>
-      </div>
     </section>
   )
 }
