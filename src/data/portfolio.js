@@ -141,7 +141,7 @@ export const projects = [
       'Insight-driven financial overview',
     ],
     github: "https://github.com/rohit-hazra/ExpenseFlow",
-    demo: '#',
+    demo: 'https://expense-flow-khaki.vercel.app/',
     metric: 'Personal finance UI',
     image: expenseFlowImage,
   },
