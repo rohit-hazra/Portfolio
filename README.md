@@ -12,20 +12,20 @@
 
 </div>
 
-## About
+## ✨ About
 
 This is the source code for my personal portfolio website. It highlights my projects, technical skills, experience, certifications, and ways to get in touch. The site is built with a focus on clean design, smooth interactions, accessibility, and responsive layouts.
 
-## Highlights
+## 🚀 Highlights
 
-- Responsive portfolio layout for desktop, tablet, and mobile
-- Light and dark theme support
-- Smooth scroll animations powered by Framer Motion
-- Project, experience, education, certification, and achievement sections
-- Downloadable resume and quick social links
-- Web3Forms contact form with client-side email validation and spam protection
+- 📱 Responsive portfolio layout for desktop, tablet, and mobile
+- 🌗 Light and dark theme support
+- ✨ Smooth scroll animations powered by Framer Motion
+- 💼 Project, experience, education, certification, and achievement sections
+- 📄 Downloadable resume and quick social links
+- 📬 Web3Forms contact form with client-side email validation and spam protection
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Category | Tools |
 | --- | --- |
@@ -36,7 +36,7 @@ This is the source code for my personal portfolio website. It highlights my proj
 | Forms | Web3Forms |
 | Deployment | Vercel |
 
-## Featured Projects
+## 📂 Featured Projects
 
 | Project | Description | Stack |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ This is the source code for my personal portfolio website. It highlights my proj
 | [ExpenseFlow](https://github.com/rohit-hazra/ExpenseFlow) | Personal finance dashboard for tracking income, expenses, budgets, and insights. | MongoDB, Express, React, Node.js |
 | [MindLens AI](https://github.com/rohit-hazra/MindLensAI) | Research-oriented, explainable AI system for analysing social-media captions. | React, FastAPI, Python, Tailwind CSS |
 
-## Run Locally
+## 💻 Run Locally
 
 1. Clone the repository.
 
@@ -83,7 +83,7 @@ This is the source code for my personal portfolio website. It highlights my proj
    npm run dev
    ```
 
-## Available Scripts
+## 📜 Available Scripts
 
 | Command | Description |
 | --- | --- |
@@ -92,7 +92,7 @@ This is the source code for my personal portfolio website. It highlights my proj
 | `npm run preview` | Previews the production build locally |
 | `npm run lint` | Checks the project with ESLint |
 
-## Project Structure
+## 🗂️ Project Structure
 
 ```text
 src/
@@ -104,7 +104,7 @@ src/
 └── index.css     # Global styles and design tokens
 ```
 
-## Contact
+## 🤝 Contact
 
 I’m open to internships, full-time roles, and collaboration opportunities.
 
@@ -114,6 +114,6 @@ I’m open to internships, full-time roles, and collaboration opportunities.
 
 ---
 
-<div align="center">Built with React, Tailwind CSS, and curiosity.</div>
+<div align="center">✨ Built with React, Tailwind CSS, and curiosity. ✨</div>
 
 
