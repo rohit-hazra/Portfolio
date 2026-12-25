@@ -29,6 +29,7 @@ import {
 import expenseFlowImage from '../assets/ExpenseFlow.png'
 import resolveNowImage from '../assets/ResolveNow.png'
 import MindLensImage from '../assets/MindLens_AI.png'
+import resumeForgeImage from '../assets/ResumeForge.png'
 import resumePdf from '../assets/Rohit_Resume.pdf'
 
 export const profile = {
@@ -170,6 +171,22 @@ export const projects = [
     demo: '#',
     metric: 'AI inference workflow',
     image: MindLensImage,
+  },
+  {
+    title: 'ResumeForge',
+    category: 'Resume Builder Application',
+    description:
+      'A React-based resume builder that helps users create professional, structured resumes with an intuitive editing experience and downloadable PDF output.',
+    stack: ['React', 'Tailwind CSS', 'JavaScript'],
+    features: [
+      'Interactive resume customization',
+      'Professional resume templates',
+      'PDF resume generation and download',
+    ],
+    github: 'https://github.com/rohit-hazra/ResumeForge',
+    demo: 'https://resume-forge-peach.vercel.app/',
+    metric: 'Resume creation workflow',
+    image: resumeForgeImage,
   },
 ]
 
